@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estúdio — protótipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08080b; --bg2:#0d0d12; --raised:#15151c; --line:#23232c;
+  --text:#fafafa; --muted:#b4b4be;
+  --violet:#8b5cf6; --violet2:#a78bfa; --indigo:#6366f1;
+  --gold:#e7c27d; --gold2:#f4d99b;
+  --ok:#34d399; --wa:#25d366;
+  --r:16px; --rlg:22px;
+  --display:'Fraunces',Georgia,serif;
+  --ui:'Inter',ui-sans-serif,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--text); font-family:var(--ui);
+  -webkit-font-smoothing:antialiased; min-height:100vh; overflow-x:hidden;
+}
+/* sacred light — signature */
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(900px 520px at 62% -8%, rgba(139,92,246,.22), transparent 60%),
+    radial-gradient(600px 400px at 60% -4%, rgba(231,194,125,.10), transparent 55%);
+}
+/* faint grain */
+body::after{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.app{position:relative; z-index:1; display:grid; grid-template-columns:248px 1fr; min-height:100vh}
+
+/* ---------- Sidebar ---------- */
+.side{border-right:1px solid var(--line); padding:22px 16px; display:flex; flex-direction:column; gap:6px; position:sticky; top:0; height:100vh}
+.brand{display:flex; align-items:center; gap:10px; padding:6px 8px 18px}
+.mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(150deg,var(--violet),var(--indigo)); box-shadow:0 6px 22px -6px rgba(139,92,246,.7); font-family:var(--display); font-weight:700; color:#fff}
+.brand b{font-weight:600; letter-spacing:.2px}
+.brand span{display:block; font-size:11px; color:var(--muted); margin-top:1px}
+.navlbl{font-size:10.5px; text-transform:uppercase; letter-spacing:.14em; color:#6f6f7a; padding:14px 10px 6px}
+.nav{display:flex; align-items:center; gap:11px; padding:9px 11px; border-radius:12px; color:var(--muted); cursor:pointer; font-size:14px; font-weight:500; border:1px solid transparent; transition:.18s}
+.nav svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7}
+.nav:hover{color:var(--text); background:#ffffff09}
+.nav.on{color:var(--text); background:linear-gradient(100deg,rgba(139,92,246,.18),rgba(99,102,241,.06)); border-color:rgba(139,92,246,.35)}
+.nav.on::before{content:"";position:absolute;left:0;width:3px;height:20px;border-radius:9px;background:var(--violet);margin-left:-12px;box-shadow:0 0 12px var(--violet)}
+.nav{position:relative}
+.tag{margin-left:auto;font-size:9.5px;font-weight:700;letter-spacing:.06em;color:var(--gold2);background:rgba(231,194,125,.12);border:1px solid rgba(231,194,125,.25);padding:2px 6px;border-radius:999px}
+.side .up{margin-top:auto;background:linear-gradient(160deg,#16121f,#0f0f16);border:1px solid var(--line);border-radius:16px;padding:14px}
+.up p{margin:0 0 10px;font-size:12.5px;color:var(--muted);line-height:1.5}
+.up b{color:var(--gold2);font-weight:600}
+.upbtn{display:block;text-align:center;font-size:12.5px;font-weight:600;color:#0c0c10;background:linear-gradient(100deg,var(--gold),var(--gold2));border-radius:10px;padding:8px;text-decoration:none}
+
+/* ---------- Topbar ---------- */
+.main{display:flex;flex-direction:column;min-width:0}
+.top{display:flex;align-items:center;gap:14px;padding:16px 30px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(8,8,11,.72);backdrop-filter:blur(12px);z-index:5}
+.church{display:flex;align-items:center;gap:10px;padding:6px 12px 6px 8px;border:1px solid var(--line);border-radius:999px;cursor:pointer}
+.church .av{width:26px;height:26px;border-radius:8px;background:linear-gradient(140deg,#2a2440,#15151c);display:grid;place-items:center;font-size:13px}
+.church b{font-size:13px;font-weight:600}
+.church svg{width:14px;height:14px;stroke:var(--muted);fill:none;stroke-width:2}
+.plan{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.me{width:32px;height:32px;border-radius:50%;background:linear-gradient(140deg,var(--violet),var(--indigo));display:grid;place-items:center;font-size:13px;font-weight:600}
+
+/* ---------- Canvas ---------- */
+.wrap{padding:34px 30px 60px;max-width:1080px;width:100%;margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);margin-bottom:14px}
+.eyebrow::before{content:"";width:18px;height:1px;background:var(--gold)}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 12px;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--violet2)}
+.sub{color:var(--muted);font-size:15.5px;line-height:1.6;max-width:560px;margin:0 0 26px}
+
+/* composer */
+.composer{background:linear-gradient(180deg,rgba(21,21,28,.9),rgba(13,13,18,.9));border:1px solid var(--line);border-radius:var(--rlg);padding:18px;box-shadow:0 30px 70px -40px rgba(0,0,0,.9), inset 0 1px 0 #ffffff0d}
+.composer .field{display:flex;gap:12px;align-items:center;background:#0a0a0e;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.composer input{flex:1;background:none;border:0;color:var(--text);font-family:var(--ui);font-size:15px;outline:none}
+.composer input::placeholder{color:#6f6f7a}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{font-size:12.5px;color:var(--muted);border:1px solid var(--line);background:#ffffff06;border-radius:999px;padding:7px 13px;cursor:pointer;transition:.16s;font-weight:500}
+.chip.on{color:#fff;border-color:rgba(139,92,246,.55);background:rgba(139,92,246,.16)}
+.chip:focus-visible,.nav:focus-visible,.btn:focus-visible{outline:2px solid var(--violet2);outline-offset:2px}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}
+.outs{display:flex;gap:7px;flex-wrap:wrap}
+.out{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:9px;padding:6px 10px;cursor:pointer;user-select:none;display:flex;gap:6px;align-items:center}
+.out.on{color:#fff;border-color:rgba(231,194,125,.4);background:rgba(231,194,125,.08)}
+.out i{width:6px;height:6px;border-radius:50%;background:#3a3a45}
+.out.on i{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.btn{margin-left:auto;border:0;cursor:pointer;font-family:var(--ui);font-weight:600;font-size:14.5px;color:#0c0c10;
+  background:linear-gradient(100deg,var(--violet2),var(--violet));border-radius:13px;padding:13px 22px;display:flex;align-items:center;gap:9px;
+  box-shadow:0 14px 34px -12px rgba(139,92,246,.8);transition:.18s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 20px 44px -12px rgba(139,92,246,.95)}
+.btn svg{width:17px;height:17px;stroke:#0c0c10;fill:none;stroke-width:2}
+
+/* results */
+.results{margin-top:30px;display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.card{grid-column:span 4;background:var(--raised);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;opacity:0;transform:translateY(14px);box-shadow:0 24px 50px -34px rgba(0,0,0,.9)}
+.card.show{animation:rise .6s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.card .hd{display:flex;align-items:center;gap:8px;padding:13px 15px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.card .hd .pip{width:8px;height:8px;border-radius:3px;background:var(--violet)}
+.card .bd{padding:15px}
+.card .act{display:flex;gap:8px;padding:0 15px 15px}
+.mini{font-size:12px;color:var(--muted);border:1px solid var(--line);background:#ffffff06;border-radius:9px;padding:7px 11px;cursor:pointer;font-weight:500}
+.mini.wa{color:#0c0c10;background:var(--wa);border-color:transparent;font-weight:600}
+.mini.ok{margin-left:auto;color:var(--ok);border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.08)}
+
+/* preacher poster (showpiece) */
+.span6{grid-column:span 6}
+.poster{position:relative;height:330px;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#1a1430,#0b0b14);display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
+.poster .halo{position:absolute;inset:0;background:radial-gradient(420px 300px at 78% 10%,rgba(231,194,125,.30),transparent 60%),radial-gradient(360px 360px at 80% 12%,rgba(139,92,246,.35),transparent 62%)}
+.poster .fig{position:absolute;right:14px;bottom:0;width:160px;height:250px;border-radius:80px 80px 0 0;background:linear-gradient(180deg,#3a3350,#15131f);filter:saturate(.8)}
+.poster .fig::after{content:"foto do\Apregador";white-space:pre;position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:10px;color:#ffffff55;letter-spacing:.08em}
+.poster .kick{position:relative;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);margin-bottom:8px}
+.poster .tt{position:relative;font-family:var(--display);font-weight:600;font-size:30px;line-height:1.02;max-width:62%;margin-bottom:14px}
+.poster .meta{position:relative;display:flex;gap:8px;flex-wrap:wrap}
+.poster .meta span{font-size:11.5px;color:#0c0c10;background:var(--gold2);border-radius:7px;padding:5px 9px;font-weight:600}
+.poster .meta span.alt{color:#fff;background:rgba(255,255,255,.1);backdrop-filter:blur(4px)}
+
+/* slide card 1:1 */
+.slide11{aspect-ratio:1;border-radius:12px;background:radial-gradient(120% 90% at 50% 0%,#241c3d,#0c0c14);display:grid;place-content:center;text-align:center;padding:20px;border:1px solid #ffffff10}
+.slide11 b{font-family:var(--display);font-weight:600;font-size:19px;display:block;margin-bottom:8px;line-height:1.15}
+.slide11 small{color:var(--muted);font-size:12px;line-height:1.5}
+
+/* caption */
+.cap{font-size:13.5px;color:#d8d8de;line-height:1.6}
+.cap .g{color:#fff;font-weight:600}
+.hash{margin-top:10px;color:var(--violet2);font-size:12px}
+
+/* carousel mini */
+.carmini{display:flex;gap:8px;overflow:hidden}
+.cslide{flex:none;width:74px;height:96px;border-radius:9px;background:linear-gradient(160deg,#221c38,#101019);border:1px solid #ffffff10;padding:9px;font-size:9px;color:var(--muted);display:flex;align-items:flex-end}
+
+/* LP preview */
+.lp{border-radius:12px;overflow:hidden;border:1px solid #ffffff12;background:#0a0a0e}
+.lpbar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#13131a;border-bottom:1px solid var(--line)}
+.lpbar i{width:8px;height:8px;border-radius:50%;background:#33333d}
+.lpbar .url{margin-left:8px;font-size:10px;color:#6f6f7a;background:#0a0a0e;border-radius:6px;padding:3px 8px}
+.lphero{padding:22px 16px;background:radial-gradient(300px 160px at 70% -10%,rgba(139,92,246,.3),transparent),linear-gradient(180deg,#121019,#0a0a0e);text-align:center}
+.lphero b{font-family:var(--display);font-size:20px;display:block;margin-bottom:6px}
+.lphero small{color:var(--muted);font-size:11px}
+.lphero .cta{display:inline-block;margin-top:12px;font-size:11px;font-weight:600;color:#0c0c10;background:linear-gradient(100deg,var(--gold),var(--gold2));border-radius:8px;padding:7px 14px}
+.lprow{display:flex;gap:6px;padding:12px}
+.lprow span{flex:1;height:34px;border-radius:7px;background:#13131a;border:1px solid var(--line)}
+
+/* secondary module strip */
+.strip{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.mod{background:linear-gradient(180deg,var(--raised),#101017);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;gap:14px}
+.mod .ic{width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.25)}
+.mod .ic svg{width:20px;height:20px;stroke:var(--violet2);fill:none;stroke-width:1.7}
+.mod h3{margin:0 0 4px;font-size:14.5px;font-weight:600}
+.mod p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
+.mod .ic.gold{background:rgba(231,194,125,.1);border-color:rgba(231,194,125,.25)}
+.mod .ic.gold svg{stroke:var(--gold2)}
+
+.note{margin-top:26px;font-size:12px;color:#6f6f7a;text-align:center;line-height:1.6}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}.side{display:none}
+  .card,.span6{grid-column:span 12}.strip{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.card{opacity:1;transform:none;animation:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="side">
+    <div class="brand">
+      <div class="mark">e</div>
+      <div><b>Estúdio</b><span>Igreja Bethaville</span></div>
+    </div>
+    <div class="navlbl">Criar</div>
+    <div class="nav on"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 6 6 .5-4.5 4 1.4 6L12 16l-5.4 3.5L8 13.5 3.5 9.5l6-.5z"/></svg>Estúdio de conteúdo</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 14l5-4 4 3 4-4 5 5"/></svg>Banner do pregador <span class="tag">NOVO</span></div>
+    <div class="nav"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M8 5v14"/></svg>LP &amp; Sites <span class="tag">NOVO</span></div>
+    <div class="navlbl">Apoio</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h12v18H6a2 2 0 01-2-2z"/><path d="M8 7h7M8 11h7"/></svg>Biblioteca teológica</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M9 12h6M9 16h4"/></svg>Notas do pregador</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Agenda</div>
+    <div class="up">
+      <p>Você usou <b>12 de 30</b> gerações este mês.</p>
+      <a class="upbtn" href="#">Ver plano Church+</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="top">
+      <div class="church"><span class="av">⛪</span><b>Igreja Presbiteriana Bethaville</b>
+        <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="plan"><span class="dot"></span>Plano Pro · ativo</div>
+      <div class="me">M</div>
+    </div>
+
+    <div class="wrap">
+      <span class="eyebrow">Estúdio de conteúdo</span>
+      <h1>Uma mensagem. <em>Uma semana</em> de conteúdo pronto.</h1>
+      <p class="sub">Suba o tema, o versículo ou o sermão de domingo. O Estúdio gera o banner do pregador, os posts, os slides e a página do evento — no padrão da sua igreja, prontos pra revisar.</p>
+
+      <div class="composer">
+        <div class="field">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.8"><path d="M12 3l2.5 6 6 .5-4.5 4 1.4 6L12 16l-5.4 3.5L8 13.5 3.5 9.5l6-.5z"/></svg>
+          <input id="inp" placeholder="Ex.: O Espírito Santo não é uma força, mas uma pessoa — culto de domingo, 19h" aria-label="Tema da mensagem">
+        </div>
+        <div class="chips">
+          <button class="chip on">Tema</button>
+          <button class="chip">Versículo</button>
+          <button class="chip">Colar sermão</button>
+          <button class="chip">Foto do pregador ＋</button>
+        </div>
+        <div class="row">
+          <div class="outs" id="outs">
+            <span class="out on"><i></i>Banner do pregador</span>
+            <span class="out on"><i></i>Legenda IG</span>
+            <span class="out on"><i></i>Carrossel</span>
+            <span class="out on"><i></i>Card de slide</span>
+            <span class="out"><i></i>LP do evento</span>
+            <span class="out"><i></i>Devocional</span>
+          </div>
+          <button class="btn" id="gen">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Gerar conteúdo
+          </button>
+        </div>
+      </div>
+
+      <!-- RESULTS -->
+      <div class="results" id="results">
+        <!-- preacher poster -->
+        <div class="card span6" data-i="0">
+          <div class="hd"><span class="pip"></span>Banner do pregador · 4:5</div>
+          <div class="bd" style="padding-bottom:0">
+            <div class="poster">
+              <div class="halo"></div><div class="fig"></div>
+              <div class="kick">Culto de Domingo · 19h</div>
+              <div class="tt">Conhecimento que vê, coração que discerne</div>
+              <div class="meta"><span>23 MAI</span><span>19H00</span><span class="alt">Pr. Rafael Zacharias</span></div>
+            </div>
+          </div>
+          <div class="act"><button class="mini">Baixar story 9:16</button><button class="mini">Versão A3</button><button class="mini ok">✓ revisado</button></div>
+        </div>
+
+        <!-- caption -->
+        <div class="card" data-i="1">
+          <div class="hd"><span class="pip"></span>Legenda · Instagram</div>
+          <div class="bd"><p class="cap"><span class="g">Você já parou pra pensar quem é o Espírito Santo?</span> Ele não é uma força distante — é uma pessoa que caminha com você todos os dias. Neste domingo vamos mergulhar nisso juntos. <span class="hash">#EspíritoSanto #VidaCristã #IgrejaBethaville</span></p></div>
+          <div class="act"><button class="mini">Copiar</button><button class="mini">Editar</button><button class="mini ok">✓</button></div>
+        </div>
+
+        <!-- slide 1:1 -->
+        <div class="card" data-i="2">
+          <div class="hd"><span class="pip"></span>Card de slide · 1:1</div>
+          <div class="bd"><div class="slide11"><b>“Ele tem intelecto, emoção e vontade.”</b><small>O Espírito Santo é uma pessoa — deslize para entender →</small></div></div>
+          <div class="act"><button class="mini">Baixar PNG</button><button class="mini ok">✓</button></div>
+        </div>
+
+        <!-- carousel -->
+        <div class="card" data-i="3">
+          <div class="hd"><span class="pip"></span>Carrossel · 5 slides</div>
+          <div class="bd"><div class="carmini">
+            <div class="cslide">Capa</div><div class="cslide">Quem é</div><div class="cslide">O que faz</div><div class="cslide">Na prática</div><div class="cslide">Convite</div>
+          </div></div>
+          <div class="act"><button class="mini">Abrir</button><button class="mini">Gerar imagens</button></div>
+        </div>
+
+        <!-- LP -->
+        <div class="card span6" data-i="4">
+          <div class="hd"><span class="pip"></span>Landing page do evento</div>
+          <div class="bd"><div class="lp">
+            <div class="lpbar"><i></i><i></i><i></i><span class="url">bethaville.com/domingo</span></div>
+            <div class="lphero"><b>Uma noite com o Espírito</b><small>Domingo · 19h · Igreja Bethaville</small><br><span class="cta">Quero participar</span></div>
+            <div class="lprow"><span></span><span></span><span></span></div>
+          </div></div>
+          <div class="act"><button class="mini">Publicar</button><button class="mini">Editar seções</button><button class="mini ok">✓ revisado</button></div>
+        </div>
+
+        <!-- devotional -->
+        <div class="card" data-i="5">
+          <div class="hd"><span class="pip"></span>Devocional · WhatsApp</div>
+          <div class="bd"><p class="cap"><span class="g">Pão diário —</span> O Consolador não te deixa sozinho. Hoje, convide a presença d’Ele em cada decisão. <em style="color:var(--muted)">(Jo 14:26)</em></p></div>
+          <div class="act"><button class="mini wa">Enviar no WhatsApp</button><button class="mini ok">✓</button></div>
+        </div>
+      </div>
+
+      <!-- module strip -->
+      <div class="strip">
+        <div class="mod"><div class="ic gold"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h12v18H6a2 2 0 01-2-2z"/><path d="M8 7h7M8 11h5"/></svg></div>
+          <div><h3>Biblioteca teológica</h3><p>Suba livros e estudos. A IA passa a fundamentar todo conteúdo nesse acervo — e cita a obra.</p></div></div>
+        <div class="mod"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M9 12h6M9 16h4"/></svg></div>
+          <div><h3>Notas do pregador</h3><p>Bloco de anotações por mensagem. Vira insumo direto pro Estúdio gerar a semana.</p></div></div>
+      </div>
+
+      <p class="note">Protótipo de referência · padrão "luz do alto" · escuro + roxo + dourado sacro · tipografia Fraunces + Inter</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  // toggles
+  document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
+    if(c.textContent.indexOf('Foto')>-1) return; 
+    document.querySelectorAll('.chip').forEach(x=>{if(x.textContent.indexOf('Foto')===-1)x.classList.remove('on')});
+    c.classList.add('on');
+  }));
+  document.querySelectorAll('.out').forEach(o=>o.addEventListener('click',()=>o.classList.toggle('on')));
+  // generate -> staggered reveal
+  const cards=[...document.querySelectorAll('.card')];
+  function play(){cards.forEach((c,i)=>{c.classList.remove('show');void c.offsetWidth;c.style.animationDelay=(i*90)+'ms';c.classList.add('show');});}
+  document.getElementById('gen').addEventListener('click',play);
+  play();
+})();
+</script>
+</body>
+</html>
